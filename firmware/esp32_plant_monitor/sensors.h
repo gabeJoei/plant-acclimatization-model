@@ -1,0 +1,24 @@
+#include <math.h>
+
+const float FIXED_RESISTOR_OHMS = 10000.0; // 10k resistor on LDR modules
+
+float percentageToLux(double pct) {
+  // clamp to avoid division by zero at 0% or 100%
+  if (pct < 0.1) pct = 0.1;
+  if (pct > 99.9) pct = 99.9;
+
+  double vRatio = pct / 100.0;
+  double rLdr = FIXED_RESISTOR_OHMS * ((1.0 - vRatio) / vRatio);
+
+  // Standard GL5528 power-law approximation (R_10lux = 15k, gamma = 0.7)
+  double lux = 10.0 * pow((15000.0 / rLdr), (1.0 / 0.7));
+  return lux;
+}
+
+void readLuxLDR(int ldrPin) {
+  int rawValue = analogRead(ldrPin);
+  double percentage = (rawValue / 4095.0) * 100.0;
+
+  double lux = percentageToLux(percentage);
+  Serial.println(lux);
+}
