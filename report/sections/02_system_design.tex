@@ -1,0 +1,27 @@
+\section{System Architecture and Design}
+
+% Architectural Diagram (Full-Width across both columns)
+Figure~\ref{fig:architecture} illustrates the end-to-end architecture of the proposed system.
+% Replace the placeholder box below with:
+% \includegraphics[width=\textwidth]{figures/architecture.pdf}
+\begin{figure*}[t]
+    \centering
+    \fbox{\parbox{0.95\textwidth}{\centering\vspace{2.5cm}\textbf{[Insert Full-Width Architectural Diagram Here (figures/architecture.pdf)]}\\\small Show sensors, microcontroller/edge tier, communication protocol, cloud/host tier, and user interface.\vspace{2.5cm}}}
+    \caption{End-to-end system architecture showing data flow, model partitioning, and communication interfaces between the edge device and cloud/host backend.}
+    \label{fig:architecture}
+\end{figure*}
+
+\subsection{Environments and Frameworks}
+Describe the hardware platforms, operating environments, and machine learning frameworks selected for each tier of your pipeline:
+\begin{itemize}
+    \item \textbf{Edge / Microcontroller Tier:} Specify the target board (e.g., Arduino microcontroller), attached environmental sensors (light, temperature, humidity), and on-device inference runtime (e.g., TensorFlow Lite for Microcontrollers or compiled C/C++ decision tree/MLP inference).
+    \item \textbf{Cloud / Host Tier:} Specify the off-device compute environment, communication bridge (e.g., UART/Serial, Wi-Fi/BLE gateway, or REST/MQTT broker), and training/inference frameworks (e.g., PyTorch, scikit-learn, or XGBoost).
+\end{itemize}
+
+\subsection{Design Decisions and Trade-offs}
+Justify your architectural choices by explicitly contrasting alternatives:
+\begin{itemize}
+    \item \textbf{Workload Partitioning:} Explain why immediate classification or anomaly detection runs locally on the microcontroller while heavier temporal forecasting or model retraining runs off-device.
+    \item \textbf{Communication & Cost Efficiency:} Quantify how local edge inference reduces payload frequency, bandwidth consumption, and cloud API/transfer costs compared to streaming raw sensor readings continuously.
+    \item \textbf{Model Selection:} Justify choosing compact models (e.g., quantized MLPs or shallow decision trees) for Flash/SRAM limits on the edge versus expressive sequence or ensemble models in the cloud.
+\end{itemize}

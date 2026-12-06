@@ -1,0 +1,27 @@
+\section{Evaluation and Results}
+
+\subsection{Experimental Setup}
+Define the evaluation metrics, test dataset size, hardware measurement tools (e.g., hardware timers via \texttt{micros()} for inference latency, compiler build reports for Flash/SRAM usage), and baseline comparisons.
+
+\subsection{Model Performance Metrics}
+Summarize classification and forecasting accuracy alongside system efficiency metrics in Table~\ref{tab:metrics}.
+Remember that in ACM formatting, table captions are placed \emph{above} the table.
+
+\begin{table}[t]
+    \centering
+    \caption{Performance and Resource Footprint Across Deployment Tiers}
+    \label{tab:metrics}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Model / Tier} & \textbf{Accuracy} & \textbf{F1-Score} & \textbf{Latency} & \textbf{Memory} \\
+        \midrule
+        Edge Baseline (Rules) & 0.0\% & 0.00 & 0.0 ms & 0.0 KB \\
+        Edge TinyML Model     & 0.0\% & 0.00 & 0.0 ms & 0.0 KB \\
+        Cloud/Host Model      & 0.0\% & 0.00 & 0.0 ms & 0.0 MB \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Latency and Transfer Overhead Analysis}
+Analyze end-to-end execution latency and compare data transmission volume between raw-streaming and edge-filtered architectures.
+Include vector plots (e.g., confusion matrices, latency breakdowns, or accuracy vs. model size curves) inside single-column \texttt{figure} environments.
