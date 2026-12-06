@@ -1,8 +1,15 @@
+#pragma once
 #include <math.h>
+#include <DHT.h>
+
+#define DHT_PIN 4
+#define DHT_TYPE DHT11
 
 const float FIXED_RESISTOR_OHMS = 10000.0; // 10k resistor on LDR modules
 
-float percentageToLux(double pct) {
+DHT dht11(DHT_PIN, DHT_TYPE);
+
+double percentageToLux(double pct) {
   // clamp to avoid division by zero at 0% or 100%
   if (pct < 0.1) pct = 0.1;
   if (pct > 99.9) pct = 99.9;
@@ -15,10 +22,27 @@ float percentageToLux(double pct) {
   return lux;
 }
 
-void readLuxLDR(int ldrPin) {
+double readLuxLDR(int ldrPin) {
   int rawValue = analogRead(ldrPin);
   double percentage = (rawValue / 4095.0) * 100.0;
+  return percentageToLux(percentage);
+}
 
-  double lux = percentageToLux(percentage);
-  Serial.println(lux);
+double readTempDHT() {
+  return dht11.readTemperature(); // returns Celsius
+}
+
+double readHumiDHT() {
+  return dht11.readHumidity();    // returns Relative Humidity (%)
+}
+
+void printReadings(String timestamp, double lux, double tempC, double humi) {
+  Serial.print(timestamp);
+  Serial.print(" | ");
+  Serial.print(lux);
+  Serial.print(" | ");
+  Serial.print(tempC);
+  Serial.print(" | ");
+  Serial.print(humi);
+  Serial.println("");
 }

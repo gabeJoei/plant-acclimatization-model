@@ -14,3 +14,7 @@
 *.nav
 *.snm
 *.vrb
+
+# Ignore Config files
+config.h
+
