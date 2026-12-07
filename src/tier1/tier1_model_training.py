@@ -81,3 +81,9 @@ with open("src/tier1/models/decision_tree_model.h", "w") as fh:
              + ", ".join(f'"{c}"' for c in classes) + "};\n")
     fh.write("inline int predictStress(const float *x) {\n" + gen() + "}\n")
 print("Wrote model.h | classes:", classes)
+
+
+n_leaves = best.get_n_leaves()
+n_internal = n_leaves - 1
+print("Internal nodes:", n_internal, "| Leaves:", n_leaves, "| Depth:", best.get_depth())
+print("Rough Flash for model code:", n_internal * 16, "to", n_internal * 24, "bytes")
