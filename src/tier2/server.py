@@ -5,6 +5,8 @@ from predict import load_model, predict_stress
 from pathlib import Path
 from typing import Any
 import json
+import subprocess
+import sys
 
 # this server is under the assumption that
 # 1. the model has already been trained and saved to disk.
@@ -106,5 +108,35 @@ def sync_readings(payload: dict[str, Any]):
             detail = {
                 "message": "Prediction failed.",
                 "error": str(e)
+            }
+        )
+
+@app.post("/retrain")
+def retrain_model():
+    global model, feature_columns
+
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT_DIR / "src" / "tier2" / "train.py")],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+
+        # Load the newly trained model
+        model, feature_columns = load_model()
+
+        return {
+            "status": "success",
+            "message": "Model retrained successfully.",
+            "output": result.stdout
+        }
+
+    except subprocess.CalledProcessError as e:
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": "Retraining failed.",
+                "error": e.stderr
             }
         )
