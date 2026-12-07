@@ -35,14 +35,3 @@ double readTempDHT() {
 double readHumiDHT() {
   return dht11.readHumidity();    // returns Relative Humidity (%)
 }
-
-void printReadings(String timestamp, double lux, double tempC, double humi) {
-  Serial.print(timestamp);
-  Serial.print(" | ");
-  Serial.print(lux);
-  Serial.print(" | ");
-  Serial.print(tempC);
-  Serial.print(" | ");
-  Serial.print(humi);
-  Serial.println("");
-}
