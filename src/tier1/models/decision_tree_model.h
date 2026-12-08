@@ -1,48 +1,47 @@
 #pragma once
-// x = {temperature, humidity, light_intensity, vpd, temperature_rate_of_change_deltas, humidity_rate_of_change_deltas, light_intensity_rate_of_change_deltas, vpd_rate_of_change_deltas}
 static const char *CLASS_NAMES[] = {"Dormant", "High Shock", "Mild Stress", "Optimal Acclimatization"};
 inline int predictStress(const float *x) {
-  if (x[3] <= 0.723224f) {  // vpd
-    if (x[7] <= -0.032068f) {  // vpd_rate_of_change_deltas
-      return 2;  // Mild Stress
+  if (x[3] <= 0.723224f) {  
+    if (x[7] <= -0.032068f) {  
+      return 2; 
     } else {
-      if (x[4] <= -0.359664f) {  // temperature_rate_of_change_deltas
-        return 0;  // Dormant
+      if (x[4] <= -0.359664f) {  
+        return 0;  
       } else {
-        return 0;  // Dormant
+        return 0;  
       }
     }
   } else {
-    if (x[3] <= 1.240438f) {  // vpd
-      if (x[4] <= -0.484639f) {  // temperature_rate_of_change_deltas
-        if (x[4] <= -0.969634f) {  // temperature_rate_of_change_deltas
-          if (x[4] <= -1.008417f) {  // temperature_rate_of_change_deltas
-            return 1;  // High Shock
+    if (x[3] <= 1.240438f) { 
+      if (x[4] <= -0.484639f) {  
+        if (x[4] <= -0.969634f) { 
+          if (x[4] <= -1.008417f) {  
+            return 1;
           } else {
-            return 1;  // High Shock
+            return 1;
           }
         } else {
-          if (x[6] <= 79.591694f) {  // light_intensity_rate_of_change_deltas
-            if (x[6] <= -74.837082f) {  // light_intensity_rate_of_change_deltas
-              return 1;  // High Shock
+          if (x[6] <= 79.591694f) {
+            if (x[6] <= -74.837082f) {
+              return 1;
             } else {
-              if (x[7] <= -0.179700f) {  // vpd_rate_of_change_deltas
-                return 2;  // Mild Stress
+              if (x[7] <= -0.179700f) { 
+                return 2; 
               } else {
-                if (x[4] <= -0.502255f) {  // temperature_rate_of_change_deltas
-                  return 2;  // Mild Stress
+                if (x[4] <= -0.502255f) { 
+                  return 2; 
                 } else {
-                  return 2;  // Mild Stress
+                  return 2; 
                 }
               }
             }
           } else {
-            return 1;  // High Shock
+            return 1; 
           }
         }
       } else {
-        if (x[2] <= 155.310890f) {  // light_intensity
-          return 0;  // Dormant
+        if (x[2] <= 155.310890f) { 
+          return 0; 
         } else {
           if (x[4] <= 0.461801f) {  // temperature_rate_of_change_deltas
             if (x[6] <= 79.912487f) {  // light_intensity_rate_of_change_deltas

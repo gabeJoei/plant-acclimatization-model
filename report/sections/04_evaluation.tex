@@ -7,7 +7,7 @@ Define the evaluation metrics, test dataset size, hardware measurement tools (e.
 Summarize classification and forecasting accuracy alongside system efficiency metrics in Table~\ref{tab:metrics}.
 Remember that in ACM formatting, table captions are placed \emph{above} the table.
 
-\begin{table}[t]
+\begin{table}[H]
     \centering
     \caption{Performance and Resource Footprint Across Deployment Tiers}
     \label{tab:metrics}
@@ -16,7 +16,7 @@ Remember that in ACM formatting, table captions are placed \emph{above} the tabl
         \textbf{Model / Tier} & \textbf{Accuracy} & \textbf{F1-Score} & \textbf{Latency} & \textbf{Memory} \\
         \midrule
         Edge Baseline (Rules) & 0.0\% & 0.00 & 0.0 ms & 0.0 KB \\
-        Edge TinyML Model     & 0.0\% & 0.00 & 0.0 ms & 0.0 KB \\
+        Edge TinyML Model     & 92\% & 0.90 & 0.0 ms & 0.0 KB \\
         Cloud/Host Model      & 0.0\% & 0.00 & 0.0 ms & 0.0 MB \\
         \bottomrule
     \end{tabular}

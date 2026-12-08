@@ -5,6 +5,49 @@ Detail the dataset acquisition process, sampling rates, calibration steps, and n
 Explain how features (e.g., rolling averages, rate-of-change deltas, vapor pressure deficit) are computed and normalized prior to inference.
 
 \subsection{Model Training and Optimization}
+\subsubsection{Tier 1: TinyML -- Decision Tree Classifier}
+Since the ESP32 has limited memory and computational resources, a lightweight Decision Tree model is embedded into the ESP32 microcontroller to perform local plant stress classification.
+
+The environmental parameters used include temperature, humidity, light intensity, and Vapor Pressure Deficit (VPD), as well as their respective rates of change. These eight features serve as the model's input variables to predict the \texttt{stress\_label}, which consists of four classes: \textit{Dormant}, \textit{High Shock}, \textit{Mild Stress}, and \textit{Optimal Acclimatization}.
+
+The process begins by obtaining the \texttt{plant\_health\_data.csv} dataset, followed by data preprocessing and feature engineering to prepare the input parameters for training.
+
+The Decision Tree Classifier is trained using an 80:20 train-test split. To maximize the macro F1-score, GridSearchCV is used to identify the best hyperparameters for the decision tree, including its maximum depth, minimum samples required for splitting, and minimum samples per leaf. Cross-validation is performed on the training dataset to identify the best combination of parameters.
+
+After training and evaluating the model, the resulting decision tree structure is extracted and converted into a C++ implementation. The generated C++ header file is then embedded into the ESP32 firmware to perform local inference.
+
+The overall training workflow is summarized in Fig.~\ref{fig:training-workflow}.
+
+\begin{figure}[H]
+\centering
+\scriptsize
+\flowbox{1. Dataset Acquisition}{\texttt{plant\_health\_data.csv}}
+\flowarrow
+\flowbox{2. Preprocessing}{Prepare the eight input features}
+\flowarrow
+\flowbox{3. Train-Test Split}{80\% Training / 20\% Testing}
+\flowarrow
+\flowbox{4. Hyperparameter Optimization}{GridSearchCV, Cross-Validation, Macro F1-Score}
+\flowarrow
+\flowbox{5. Decision Tree Training}{Train using the selected hyperparameters}
+\flowarrow
+\flowbox{6. Model Evaluation}{Evaluate using the 20\% test dataset}
+\flowarrow
+\flowbox{7. Export and C++ Generation}{Generate \texttt{decision\_tree\_model.h}}
+\flowarrow
+\flowbox{8. ESP32 Deployment}{Embed the C++ model into the firmware}
+\flowarrow
+\flowbox{9. Local Stress Classification}{Dormant / High Shock / Mild Stress / Optimal Acclimatization}
+\caption{Tier 1 decision tree training and deployment workflow.}
+\label{fig:training-workflow}
+\end{figure}
+
+
+\subsubsection{Tier 2: Model Name / Implementation}
+
+% Insert Tier 2 model description, training process,
+% optimization techniques, and deployment details here.
+
 Describe the training pipeline, train/validation/test split methodology, and hyperparameter tuning.
 Detail any model compression techniques required for embedded deployment, such as post-training quantization (e.g., FP32 to INT8), pruning, or static buffer allocation to avoid dynamic heap fragmentation on the microcontroller.
 

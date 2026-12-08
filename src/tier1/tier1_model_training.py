@@ -21,7 +21,7 @@ features = [
     "light_intensity_rate_of_change_deltas",
     "vpd_rate_of_change_deltas",
 ]
-X, y = df[features], df["stress_label"]
+X, y = df[features], df["stress_label"] # the one we want to predict
 
 # ---------- 2. Split ----------
 X_train, X_test, y_train, y_test = train_test_split(

@@ -10,6 +10,12 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{subcaption}
+\usepackage{float}
+
+\newcommand{\flowbox}[2]{%
+  {\setlength{\fboxsep}{1.5pt}%
+   \fbox{\parbox{0.9\linewidth}{\centering\textbf{#1}\\#2}}}\par}
+\newcommand{\flowarrow}{\vspace{-1pt}$\downarrow$\par\vspace{-1pt}}
 
 \begin{document}
 
