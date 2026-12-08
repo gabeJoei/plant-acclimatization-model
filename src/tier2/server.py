@@ -17,6 +17,18 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT_DIR / "data" / "ingested"
 READINGS_FILE = DATA_DIR / "processed_readings.jsonl"
 
+# The 8 features computed and sent by the ESP32
+REQUIRED_ESP32_FEATURES = [
+    "temperature",
+    "humidity",
+    "light_intensity",
+    "vpd",
+    "temperature_rate_of_change_deltas",
+    "humidity_rate_of_change_deltas",
+    "light_intensity_rate_of_change_deltas",
+    "vpd_rate_of_change_deltas",
+]
+
 # model state 
 model = None
 feature_columns = None
@@ -62,7 +74,7 @@ def sync_readings(payload: dict[str, Any]):
 
     # check whether all required features are present
     missing_features = [
-        column for column in feature_columns
+        column for column in REQUIRED_ESP32_FEATURES
         if column not in payload 
     ]
 
@@ -76,9 +88,15 @@ def sync_readings(payload: dict[str, Any]):
         )
 
     try:
+        # Fill any unprovided 24h/72h rolling features with None (NaN) so
+        # hubert.joblib's SimpleImputer(strategy='median') uses realistic medians
+        enriched_payload = {
+            col: payload.get(col, None) for col in feature_columns
+        }
+
         # generate prediction
         prediction = predict_stress(
-            payload, 
+            enriched_payload, 
             model, 
             feature_columns
             )
