@@ -6,20 +6,62 @@ We evaluate the two-tier system across model performance metrics, edge resource 
 Classification performance is measured via accuracy, precision, recall, and F1-score, and Tier~1-to-Tier~2 prediction check against the 34-feature Random Forest reference baseline (\texttt{hubert.joblib}). Runtime efficiency is checked using \texttt{micros()} averaged over $100$ iterations and \texttt{millis()} measuring batched HTTP \texttt{POST /sync} round-trip latency to the FastAPI host server.
 
 \subsection{Model Performance Metrics}
-The Tier 2 Random Forest Classifier was evaluated using the reserved 20\% test dataset, consisting of 260 samples. Its performance was assessed using accuracy, precision, recall, and F1-score to measure its classification capability across the four plant stress categories: Dormant, High Shock, Mild Stress, and Optimal Acclimatization.
+The tier 1 decision tree model and the Tier 2 Random Forest Classifier was evaluated using the reserved 20% test dataset, consisting of 260 samples. Its performance
+was assessed using accuracy, precision, recall, and F1-score to measure its classification capability across the four plant stress categories: Dormant, High Shock, Mild Stress, and Optimal Acclimatization.
 
-The per-class evaluation shows that the model achieved perfect classification results for the Dormant category, with precision, recall, and F1-score values of 1.00. However, this category contained only nine test samples, which limits the extent to which its performance can be generalized. For High Shock, the model achieved an F1-score of 0.96, with a recall of 0.97, indicating that it successfully identified most samples belonging to this category.
+In the Tier 1 model, GridSearchCV achieved an F1 score of 0.90. However, Optimal Acclimatization had the lowest F1 score of 0.79, with its precision and recall at 0.73 and 0.85, respectively. This indicates that the model can identify most instances of optimal acclimatization, some predictions may potentially still be incorrect. Additionally, Dormant and Optimal Acclimatization only have 10 and 26 support counts, respectively, which may affect the model's performance due to the limited number of samples available for these classes. Despite these limitations, the model still achieved a relatively high overall F1 score of 0.90.
 
-Meanwhile, Mild Stress obtained an F1-score of 0.94, the lowest among the four categories, primarily due to its recall of 0.92. This indicates that some Mild Stress samples were incorrectly classified as other stress categories. Optimal Acclimatization achieved an F1-score of 0.95, with a precision of 0.93 and recall of 0.96.
+The tier 2 model shows that the model achieved perfect
+classification results for the Dormant category, with precision, re-
+call, and F1-score values of 1.00. However, this category contained
+only nine test samples, which limits the extent to which its perfor-
+mance can be generalized. For High Shock, the model achieved an
+F1-score of 0.96, with a recall of 0.97, indicating that it successfully
+identified most samples belonging to this category.
+Meanwhile, Mild Stress obtained an F1-score of 0.94, the lowest
+among the four categories, primarily due to its recall of 0.92. This
+indicates that some Mild Stress samples were incorrectly classified
+as other stress categories. Optimal Acclimatization achieved an
+F1-score of 0.95, with a precision of 0.93 and recall of 0.96.
+The macro-average metrics indicate that the classifier maintains
+consistent performance across the different categories, giving equal
+importance to each class regardless of its sample count. This is
+particularly relevant because the test dataset contains an uneven
+distribution of samples across the four classifications.
 
-The macro-average metrics indicate that the classifier maintains consistent performance across the different categories, giving equal importance to each class regardless of its sample count. This is particularly relevant because the test dataset contains an uneven distribution of samples across the four classifications.
+Overall, the evaluation demonstrates that the Tier 1 Decision tree classifier and the Tier 2 Random
+Forest Classifier can effectively distinguish between the four plant
+stress conditions using the engineered environmental features. Its
+classification performance supports its use as the server-assisted
+EdgeML component of the proposed system.
 
-Overall, the evaluation demonstrates that the Tier 2 Random Forest Classifier can effectively distinguish between the four plant stress conditions using the engineered environmental features. Its classification performance supports its use as the server-assisted EdgeML component of the proposed system.
+\begin{table}[H]
+    \centering
+    \caption{Tier 1 Decision Tree Classification Performance}
+    \label{tab:tier1-performance}
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+        \midrule
+        Dormant & 0.91 & 1.00 & 0.95 & 10 \\
+        High Shock & 0.97 & 0.95 & 0.96 & 123 \\
+        Mild Stress & 0.91 & 0.89 & 0.90 & 101 \\
+        Optimal Acclimatization & 0.73 & 0.85 & 0.79 & 26 \\
+        \midrule
+        Macro Average & 0.88 & 0.92 & 0.90 & 260 \\
+        Weighted Average & 0.92 & 0.92 & 0.92 & 260 \\
+        \midrule
+        \textbf{Overall Accuracy} & \multicolumn{3}{c}{\textbf{92.00\%}} & \textbf{260} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \begin{table}[H]
     \centering
     \caption{Tier 2 Random Forest Classification Performance}
     \label{tab:tier2-performance}
+    \small
     \begin{tabular}{lcccc}
         \toprule
         \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
