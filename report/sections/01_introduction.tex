@@ -1,12 +1,9 @@
 \section{Introduction}
-\section{Introduction}
-\section{Introduction}
 The Plant Acclimatization Model is a proposed TinyML-based system designed to help beginner gardeners monitor environmental conditions of plants during acclimatization. Acclimatization refers to the process of being accustomed to new environmental conditions \citep{naus2021}. The system aims to gradually adapt plants to new environments by monitoring environmental factors such as light intensity, temperature, and humidity \citep{plants2026}. The proposed system will utilize an ESP32 microcontroller and LDR and DHT11 sensors to collect data. A lightweight machine learning model will process the collected readings and classify environmental conditions to provide appropriate recommendations. The primary objective is to reduce plant loss caused by sudden environmental changes while promoting accessible and sustainable home gardening.
 
 In addition to this, the model employs two tier hybrid ML architecture. Tier-1 is the real time tinyML inference which does instantaneous readings of environmental variables and is characterized by its low latency and offline detection. This system is the constant provider of data that will be processed and used in determining the plant’s current conditions. Instantaneous readings will be conducted every 15 mins interval and the ESP32 Microcontroller is utilized as the main hardware component in this system.
 
 Whereas the tier-2 focuses real time edge inference, which allows data to be processed and assessed immediately informing the gardener of the plant’s current state. It runs on a local server, and requires the usage of wifi connection to communicate with the server.
-\section{Problem Statement}
 \section{Problem Statement}
 Beginner gardeners often experience difficulties in maintaining their plants during acclimatization due to a lack of experience or limited knowledge of the environmental conditions that plants normally require. These sudden or gradual changes in the environment, factors such as temperature, humidity, and light intensity may cause the plant stress and affect their ability to adapt to the environment. Without consistent monitoring and proper interpretation of these environmental conditions, gardeners may fail to recognize early signs of plant stress, resulting in poor plant development or plant loss.
 
@@ -27,7 +24,7 @@ The objective of this project is to develop a TinyML and Edge-based monitoring s
 \subsection{Specific Objectives}
 To achieve this goal, the following specific objectives are established:
 \begin{enumerate}
-    \item \textbf{Hardware Prototype Construction:} To construct a TinyML sensor node built around an ESP32 microcontroller equipped with environmental sensors to continuously collect key microclimate variables, including ambient temperature, relative humidity, and light intensity.
+    \item \textbf{Hardware Prototype Construction:} To construct a TinyML sensor node built around an ESP32 microcontroller equipped with LDR and DHT11 to continuously collect key microclimate variables, including ambient temperature, relative humidity, and light intensity.
     \item \textbf{Data Preprocessing and Feature Extraction:} To preprocess data and extract features specifically Vapor Pressure Deficit, rate-of-change deltas, 24-hour rolling statistics, and 24-hour cumulative light exposure to evaluate plant stress dynamics.
     \item \textbf{TinyML Model Training and Optimization:} To train, validate, and compile a lightweight classification model capable of accurately categorizing plant conditions into four physiological states (\textit{Optimal Acclimatization}, \textit{Mild Stress}, \textit{High Shock}, and \textit{Sub-optimal / Dormant}) within the resource constraints of the ESP32.
     \item \textbf{Edge Inference and Gardener Notification:} To implement real-time TinyML inference (Tier 1) on the ESP32 at 15-minute intervals paired with local-server edge inference (Tier 2) via Wi-Fi to assess plant conditions immediately and inform the gardener of the plant's current state.
