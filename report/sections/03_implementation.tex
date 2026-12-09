@@ -1,8 +1,82 @@
 \section{Implementation Details}
 
 \subsection{Data Collection and Preprocessing}
-Detail the dataset acquisition process, sampling rates, calibration steps, and noise filtering applied to raw sensor streams.
-Explain how features (e.g., rolling averages, rate-of-change deltas, vapor pressure deficit) are computed and normalized prior to inference.
+The initial data was collected from Kaggle, a database called Plant-Health-Data, provided by Ziya. This dataset contains biosensor data related to plant health and structured to support machine learning models aimed at predicting plant health status and detecting stress conditions (Ziya, 2024). It has 1,200 records, with collected features focusing on soil moisture, temperature, humidity, light intensity, nutrient levels, and plant stress signals. It focuses on 10 plant samples whose data is collected every 6 hours. In addition to this, more data was collected via the tinyML we have constructed, focusing on features such as temperature, humidity, and light intensity. To account for a wider range of scenarios we injected synthetic plant data in the whole dataset. Synthetic data includes data for scenarios such as low VPD and high humidity, extreme heat and little VPD, sudden relocation shock, and for cold and low light starvation.
+
+Stress labelling is a decision factor that was curated based on a given set of conditions a plant may undergo. The following are the chosen labels such as optimal acclimatization, mild stress, high shock, and dormant. 
+
+For mild stress they are in conditions where plants experience elevated VPD or in warm temperatures requiring minor care adjustments. They  are classified to be mildly stressed if: 
+\begin{itemize}
+    \item VPD > 1.25
+    \item Temperature > 28.0
+    \item Cumulative light in 24 hours > 2700.0
+    \item Temperature rate of change deltas > 0.5
+    \item VPD rate of change deltas > 0.10
+\end{itemize}
+
+As for dormant plants, they experience prolonged cold, low-VPD, or light-starved conditions where photosynthesis stalls and metabolic activity slows. They are classified to be dormant if: 
+\begin{itemize}
+    \item Temperature < 16.0
+    \item VPD < 0.4
+    \item Cumulative light in 24hours is 650.0
+\end{itemize}
+Whereas high shock refers to plants experiencing extreme temperature/VPD spikes or rapid rate-of-change jumps requiring immediate intervention. Plants are classified to be high shocked if:
+
+\begin{itemize}
+    \item VPD > 1.0
+    \item Temperature > 31.0
+    \item Temperature rate of change deltas is > 1.0
+    \item VPD rate of change deltas > 0.2
+    \item Light intensity rate of change deltas > 80.0
+    \item Cumulative light in 24 hours > 3400.0
+\end{itemize}
+If the plant’s record does not fit into the given conditions above, then it is classified as being in an optimal acclimatization. Which refers to an ideal environmental stability and sufficient daily light exposure supporting healthy growth.  
+
+
+\subsection{Data Preprocessing and Feature Engineering}
+Data preprocessing underwent case conversion, feature extraction, type-casting, dropped rows with N/A, value clipping, and sorted the data by plant ID and timestamp. To further expand on the data preprocessing, feature extraction refers to the process of extracting features such as vapor pressure deficit (VPD), rate of change deltas, rolling window statistics, and cumulative exposure from the initial dataset. Whereas, value clipping was used for clipping the values for humidity to a range of 0 - 100 and light intensity set to have the lowest possible value to 0. This is to prevent abnormal values from being recorded. For feature engineering we computed vapour pressure deficit, rate of change deltas, rolling window statistics, and cumulative exposure. 
+
+\subsubsection{Vapor Pressure Deficit (VPD)}
+
+Vapor Pressure Deficit (VPD) is the difference between the amount of moisture the air can hold when fully saturated and the amount of moisture currently in the air, measured in kilopascals (\text{kPa}). Computing VPD involves three steps: determining the saturation vapor pressure (\text{SVP}), calculating the actual vapor pressure (\text{AVP}), and finding the difference between the two:
+
+\begin{align*}
+    \text{(a) Saturation Vapor Pressure:} \quad \text{SVP} &= 0.61078 \times \exp\left(\frac{17.27 \times T}{T + 237.3}\right) \\
+    \text{(b) Actual Vapor Pressure:} \quad \text{AVP} &= \text{SVP} \times \left(\frac{\text{RH}}{100}\right) \\
+    \text{(c) Vapor Pressure Deficit:} \quad \text{VPD} &= \text{SVP} - \text{AVP}
+\end{align*}
+
+\noindent where $T$ is the ambient air temperature in degrees Celsius ($^\circ\text{C}$) and $\text{RH}$ is the relative humidity in percent ($\%$).
+
+VPD can be classified into three main categories such as low, optimal, and high. A plant is classified to be low VPD when its calculated VPD is less than 0.4 kpa, As for the optimal VPD, the computed VPD is 0.8 to 1.2 kpa. Whereas the high VPA is for plants with a calculated VPD greater than 1.5kpa. 
+
+\subsubsection{Rate-of-Change Deltas}
+
+The rate-of-change deltas measure how fast environmental variables—specifically temperature, relative humidity, light intensity, and VPD—change across each sampling interval. This provides critical insight into plant condition whenever there is acute relocation shock or a sudden microclimate shift. For each sensor variable $X$ at time step $t$ (with a fixed sampling interval $\Delta t = 6\text{ hours}$), the rate of change is computed as:
+
+\[
+    \text{(a) Rate-of-Change Delta} = \frac{\text{Current Value} - \text{Previous Value}}{\text{Interval}}
+\]
+
+\noindent where the initial reading at $t = 0$ is initialized to $0.0$ since no prior interval exists.
+\subsubsection{Rolling window statistics}
+Rolling window statistics evaluates the overall statistics for each environmental variable on three main metrics given a window of observation. Calculating the mean for each environmental variable tells us about the plant’s conditional baseline. Whereas calculating the standard deviation of an environmental variable allows us to analyze a plant’s conditional stability. And calculating the difference between current recorded value and the rolling mean tells us the sudden shift in the environmental variables. 
+
+\subsubsection{Cumulative Light Exposure}
+Lastly, cumulative light exposure measures the total amount of light energy a plant receives over a given time window, indicating whether the plant sample absorbed sufficient photons to sustain active photosynthesis. With a 6-hour sampling interval, a 24-hour window spans $N = 4$ consecutive intervals ($i = 0, 1, 2, 3$):
+
+\begin{equation*}
+\begin{split}
+    \text{(a) Cumulative Light}_{24\text{h}}(t) &= \sum_{i=0}^{N-1} L(t - i) \\[6pt]
+    \text{(b) Cumulative Light Compare}_{24\text{h}}(t) &= \text{Cumulative Light}_{24\text{h}}(t) \\
+    &\quad - \text{Cumulative Light}_{24\text{h}}(t - 4)
+\end{split}
+\end{equation*}
+
+\noindent where $L(t)$ denotes the light intensity at time step $t$ (padded with the plant's initial reading $L(0)$ for early steps $t < 3$), and the comparison metric captures day-over-day shifts in total daily light supply.
+
+
+After data preprocessing and feature engineering, we labeled each record based on its overall data. Each record is observed to be either optimal acclimatization, mildly shock, highly shock, and dormant. This helps determine the condition of the plant and actionable care it needs from the gardener. 
 
 \subsection{Model Training and Optimization}
 \subsubsection{Tier 1: TinyML -- Decision Tree Classifier}
