@@ -4,20 +4,33 @@
 Define the evaluation metrics, test dataset size, hardware measurement tools (e.g., hardware timers via \texttt{micros()} for inference latency, compiler build reports for Flash/SRAM usage), and baseline comparisons.
 
 \subsection{Model Performance Metrics}
-Summarize classification and forecasting accuracy alongside system efficiency metrics in Table~\ref{tab:metrics}.
-Remember that in ACM formatting, table captions are placed \emph{above} the table.
+The Tier 2 Random Forest Classifier was evaluated using the reserved 20\% test dataset, consisting of 260 samples. Its performance was assessed using accuracy, precision, recall, and F1-score to measure its classification capability across the four plant stress categories: Dormant, High Shock, Mild Stress, and Optimal Acclimatization.
+
+The per-class evaluation shows that the model achieved perfect classification results for the Dormant category, with precision, recall, and F1-score values of 1.00. However, this category contained only nine test samples, which limits the extent to which its performance can be generalized. For High Shock, the model achieved an F1-score of 0.96, with a recall of 0.97, indicating that it successfully identified most samples belonging to this category.
+
+Meanwhile, Mild Stress obtained an F1-score of 0.94, the lowest among the four categories, primarily due to its recall of 0.92. This indicates that some Mild Stress samples were incorrectly classified as other stress categories. Optimal Acclimatization achieved an F1-score of 0.95, with a precision of 0.93 and recall of 0.96.
+
+The macro-average metrics indicate that the classifier maintains consistent performance across the different categories, giving equal importance to each class regardless of its sample count. This is particularly relevant because the test dataset contains an uneven distribution of samples across the four classifications.
+
+Overall, the evaluation demonstrates that the Tier 2 Random Forest Classifier can effectively distinguish between the four plant stress conditions using the engineered environmental features. Its classification performance supports its use as the server-assisted EdgeML component of the proposed system.
 
 \begin{table}[H]
     \centering
-    \caption{Performance and Resource Footprint Across Deployment Tiers}
-    \label{tab:metrics}
+    \caption{Tier 2 Random Forest Classification Performance}
+    \label{tab:tier2-performance}
     \begin{tabular}{lcccc}
         \toprule
-        \textbf{Model / Tier} & \textbf{Accuracy} & \textbf{F1-Score} & \textbf{Latency} & \textbf{Memory} \\
+        \textbf{Classification} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
         \midrule
-        Edge Baseline (Rules) & 0.0\% & 0.00 & 0.0 ms & 0.0 KB \\
-        Edge TinyML Model     & 92\% & 0.90 & 0.0 ms & 0.0 KB \\
-        Cloud/Host Model      & 0.0\% & 0.00 & 0.0 ms & 0.0 MB \\
+        Dormant & 1.00 & 1.00 & 1.00 & 9 \\
+        High Shock & 0.95 & 0.97 & 0.96 & 120 \\
+        Mild Stress & 0.96 & 0.92 & 0.94 & 104 \\
+        Optimal Acclimatization & 0.93 & 0.96 & 0.95 & 27 \\
+        \midrule
+        Macro Average & 0.96 & 0.97 & 0.96 & 260 \\
+        Weighted Average & 0.95 & 0.95 & 0.95 & 260 \\
+        \midrule
+        \textbf{Overall Accuracy} & \multicolumn{3}{c}{\textbf{95.38\%}} & \textbf{260} \\
         \bottomrule
     \end{tabular}
 \end{table}

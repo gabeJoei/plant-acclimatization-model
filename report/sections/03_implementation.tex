@@ -42,11 +42,44 @@ The overall training workflow is summarized in Fig.~\ref{fig:training-workflow}.
 \label{fig:training-workflow}
 \end{figure}
 
+\subsubsection{Tier 2: EdgeML -- Random Forest Classifier}
+Unlike Tier 1, which performs lightweight classification directly on the ESP32, Tier 2 utilizes a Random Forest Classifier deployed through a local server to provide a more reliable plant stress predictions using the engineered features from the processed dataset.
 
-\subsubsection{Tier 2: Model Name / Implementation}
+The model uses the \texttt{processed\_plant\_data.csv} dataset, which contains the preprocessed and feature-engineered parameters. The target variable is \texttt{stress\_label}, similar to Tier 1. Before training, the dataset undergoes additional preprocessing, including the removal of excluded columns such as \texttt{timestamp}, \texttt{plant\_id}, and \texttt{is\_synthetic}. The \texttt{stress\_label} column is retained separately as the target variable, while the remaining numerical features are used as the model's input variables. Missing numerical values are handled through median imputation to ensure that the dataset is suitable for training.
 
-% Insert Tier 2 model description, training process,
-% optimization techniques, and deployment details here.
+The dataset is divided into an 80:20 training-test split using \texttt{train\_test\_split}, with a fixed random state of 42 to ensure reproducibility. Stratified sampling is applied to maintain the class distribution across both subsets. The Random Forest Classifier is then trained using the training dataset. Its configuration includes 100 decision trees, balanced class weights to account for differences in class distribution, and a fixed random state for reproducible results. Unlike Tier 1, which uses GridSearchCV to optimize the Decision Tree hyperparameters, Tier 2 uses a predefined Random Forest configuration.
+
+After training, the model is evaluated using the reserved 20\% test dataset. Its performance is assessed through accuracy, classification reports, and confusion matrices to determine its ability to correctly classify plant stress conditions across the different classes.
+
+Once training and evaluation are completed, the trained Random Forest model and its corresponding feature column order are serialized using Joblib and saved as \texttt{hubert.joblib}. This allows the model to be loaded by the local prediction server without requiring retraining whenever a prediction request is received.
+
+For deployment, a local server is implemented using FastAPI. The server loads the previously trained model and exposes an API endpoint that accepts incoming processed plant readings. Upon receiving a prediction request, the server aligns the input features with the feature columns used during training before passing them to the Random Forest Classifier. The model then generates the corresponding plant stress classification and prediction probabilities, which are returned through the API response.
+
+The overall Tier 2 training and deployment workflow is summarized in Fig.~\ref{fig:tier2-training-workflow}.
+
+\begin{figure}[H]
+\centering
+\scriptsize
+\flowbox{1. Dataset Acquisition}{\texttt{processed\_plant\_data.csv}}
+\flowarrow
+\flowbox{2. Data Preprocessing}{Remove excluded columns, handle missing values, separate features and target}
+\flowarrow
+\flowbox{3. Train-Test Split}{80\% Training / 20\% Testing}
+\flowarrow
+\flowbox{4. Random Forest Training}{Train using 100 estimators and balanced class weights}
+\flowarrow
+\flowbox{5. Model Evaluation}{Accuracy, Classification Report, Confusion Matrix}
+\flowarrow
+\flowbox{6. Model Serialization}{Save trained model and feature columns using Joblib}
+\flowarrow
+\flowbox{7. Local Server Deployment}{Load model and initialize FastAPI}
+\flowarrow
+\flowbox{8. Prediction Request}{Receive processed plant readings through the API}
+\flowarrow
+\flowbox{9. Plant Stress Classification}{Generate predicted stress label and prediction probabilities}
+\caption{Tier 2 Random Forest training and deployment workflow.}
+\label{fig:tier2-training-workflow}
+\end{figure}
 
 Describe the training pipeline, train/validation/test split methodology, and hyperparameter tuning.
 Detail any model compression techniques required for embedded deployment, such as post-training quantization (e.g., FP32 to INT8), pruning, or static buffer allocation to avoid dynamic heap fragmentation on the microcontroller.
