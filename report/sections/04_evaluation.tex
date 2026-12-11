@@ -80,6 +80,12 @@ EdgeML component of the proposed system.
 \end{table}
 
 \subsection{Latency and Transfer Overhead Analysis}
-Table~\ref{tab:latency_bandwidth} and Figure~\ref{fig:latency_overhead} summarize the execution latency breakdown and daily communication overhead comparing a naive raw-streaming baseline against our proposed edge-filtered architecture. On the \texttt{ESP32}, executing the compiled C++ Decision Tree (\texttt{model.h}) directly in SRAM requires only \texttt{<0.43>~$\mu$s} per inference (averaged over $100$ iterations via \texttt{micros()}). By contrast, synchronizing telemetry over Wi-Fi via HTTP \texttt{POST /sync} incurs an average round-trip latency of \texttt{<348.66>~ms} per record due to TCP handshake, JSON serialization, and host-side Random Forest inference overhead.
+The figure~\ref{fig:latency_overhead} summarize the execution latency breakdown and daily communication overhead comparing a naive raw-streaming baseline against our proposed edge-filtered architecture. On the \texttt{ESP32}, executing the compiled C++ Decision Tree (\texttt{model.h}) directly in SRAM requires only \texttt{<0.43>~$\mu$s} per inference (averaged over $100$ iterations via \texttt{micros()}). By contrast, synchronizing telemetry over Wi-Fi via HTTP \texttt{POST /sync} incurs an average round-trip latency of \texttt{<348.66>~ms} per record due to TCP handshake, JSON serialization, and host-side Random Forest inference overhead.
 
 From a communication standpoint, polling every $\Delta t_{\text{sample}} = 5\,\text{s}$ produces $17{,}280$ HTTP requests per day; at roughly $420\,\text{bytes}$ per HTTP header plus JSON payload, continuous raw streaming consumes $\approx 7.26\,\text{MB/day}$ per node and keeps the Wi-Fi radio frequently active. By aggregating polls locally into $\Delta t_{\text{step}} = 15\,\text{min}$ intervals ($96\text{ records/day}$, $\approx 310\,\text{bytes}$ per flat JSON payload) and batch-flushing every $N = 4$ steps ($24\text{ sync windows/day}$), our two-tier pipeline reduces daily HTTP transmissions by $99.4\%$ ($17{,}280 \rightarrow 96\text{ POSTs/day}$) and cuts daily network volume by over $99\%$ to $\approx 68.5\,\text{KB/day}$, while the 20-slot RAM queue prevents packet loss during Wi-Fi drops.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/latency_bandwidth_plot.pdf}
+    \caption{Comparison of on-device inference latency versus Wi-Fi HTTP synchronization round-trip time (a) and daily payload volume between continuous raw streaming and batch synchronization (b).}
+    \label{fig:latency_overhead}
+\end{figure}

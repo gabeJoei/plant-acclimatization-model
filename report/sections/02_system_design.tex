@@ -1,12 +1,11 @@
 \section{System Architecture and Design}
 
 Figure~\ref{fig:architecture} illustrates the end-to-end architecture of the proposed two-tier plant acclimatization monitoring system.
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/architecture.pdf}
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/architecture.pdf}
     \caption{End-to-end two-tier system architecture}
     \label{fig:architecture}
-\end{figure*}
+\end{figure}
 
 \subsection{Environments and Frameworks}
 The system partitions real-time environmental sensing and plant shock detection onto an ESP32 microcontroller while delegating multi-day trend modeling and retraining to a local edge Python host:

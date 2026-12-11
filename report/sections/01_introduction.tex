@@ -4,7 +4,7 @@ The Plant Acclimatization Model is a proposed TinyML-based system designed to he
 In addition to this, the model employs two tier hybrid ML architecture. Tier-1 is the real time tinyML inference which does instantaneous readings of environmental variables and is characterized by its low latency and offline detection. This system is the constant provider of data that will be processed and used in determining the plant’s current conditions. Instantaneous readings will be conducted every 15 mins interval and the ESP32 Microcontroller is utilized as the main hardware component in this system.
 
 Whereas the tier-2 focuses real time edge inference, which allows data to be processed and assessed immediately informing the gardener of the plant’s current state. It runs on a local server, and requires the usage of wifi connection to communicate with the server.
-\section{Problem Statement}
+\subsection{Problem Statement}
 Beginner gardeners often experience difficulties in maintaining their plants during acclimatization due to a lack of experience or limited knowledge of the environmental conditions that plants normally require. These sudden or gradual changes in the environment, factors such as temperature, humidity, and light intensity may cause the plant stress and affect their ability to adapt to the environment. Without consistent monitoring and proper interpretation of these environmental conditions, gardeners may fail to recognize early signs of plant stress, resulting in poor plant development or plant loss.
 
 Traditional plant monitoring practices heavily rely on manual observation and periodic measurements of environmental conditions \citep{acclimation2021}. These approaches may not provide sufficient information about the changing environmental patterns or identify potential stress conditions in a timely manner given a lot of it is guessing the ideal environment for the plant. Furthermore, interpreting individual sensor readings can be challenging to a beginner gardener who may not have technical knowledge to determine whether the current environmental conditions are suitable for their plants.
@@ -17,11 +17,11 @@ This study specifically seeks to address the following problems:
 \end{itemize}
 
 Through the proposed system, the study aims to provide beginner gardeners with a more accessible means of monitoring plant acclimatization, recognizing potential stress conditions, and making informed decisions to reduce plant loss caused by environmental changes.
-\section{Objectives of the Study}
+\subsection{Objectives of the Study}
 
-\subsection{General Objective}
+\subsubsection{General Objective}
 The objective of this project is to develop a TinyML and Edge-based monitoring system that continuously assesses plant health and facilitates optimal acclimatization in response to constantly changing environmental variables.
-\subsection{Specific Objectives}
+\subsubsection{Specific Objectives}
 To achieve this goal, the following specific objectives are established:
 \begin{enumerate}
     \item \textbf{Hardware Prototype Construction:} To construct a TinyML sensor node built around an ESP32 microcontroller equipped with LDR and DHT11 to continuously collect key microclimate variables, including ambient temperature, relative humidity, and light intensity.
@@ -29,8 +29,3 @@ To achieve this goal, the following specific objectives are established:
     \item \textbf{TinyML Model Training and Optimization:} To train, validate, and compile a lightweight classification model capable of accurately categorizing plant conditions into four physiological states (\textit{Optimal Acclimatization}, \textit{Mild Stress}, \textit{High Shock}, and \textit{Sub-optimal / Dormant}) within the resource constraints of the ESP32.
     \item \textbf{Edge Inference and Gardener Notification:} To implement real-time TinyML inference (Tier 1) on the ESP32 at 15-minute intervals paired with local-server edge inference (Tier 2) via Wi-Fi to assess plant conditions immediately and inform the gardener of the plant's current state.
 \end{enumerate}
-\begin{itemize}
-    \item \textbf{Multi-Tier Architecture:} Partitioning inference workloads across resource-constrained edge hardware and higher-capacity cloud/host environments.
-    \item \textbf{Sensor-to-Decision Pipeline:} End-to-end data acquisition, preprocessing, feature extraction, and real-time classification/forecasting.
-    \item \textbf{Empirical Evaluation:} Quantitative benchmarking of accuracy, latency, memory footprint, and communication overhead.
-\end{itemize}
