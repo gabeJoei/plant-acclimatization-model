@@ -11,6 +11,11 @@
 \usepackage{amsmath}
 \usepackage{subcaption}
 \usepackage{float}
+\usepackage{graphicx}
+\graphicspath{{./}{./src/}{../src/}}
+\usepackage{graphicx}
+\graphicspath{{figures/}{report/figures/}}
+\usepackage{pdflscape}
 
 \newcommand{\flowbox}[2]{%
   {\setlength{\fboxsep}{1.5pt}%
@@ -62,7 +67,7 @@
 \email{diane\_panganiban@dlsu.edu.ph}
 
 \begin{abstract}
-Plant Acclimatisation model is a two-tier system that integrates tiny ML and Edge ML to aid beginner gardeners in their green life journey. It informs the user of the current environmental condition of their plants by monitoring key environmental factors such as light intensity, relative humidity, and temperature every 15 mins. The data are captured using an ESP 32 microcontroller and sensors such as LDR and DHT11. The tier 1 model utilises a decision tree, and the tier 2 model uses a random forest. After training and validating the dataset, tier 1 has an F1 macro average of 0.90 and an overall accuracy of 92%. Whereas the Tier 2 has a F1 macro average of 0.96 and an overall accuracy of 95.38%. Overall, the two-tier Plant Acclimatisation system demonstrates high classification reliability across 260 test samples. By translating real-time ESP32 sensor readings into actionable dashboard insights every 15 minutes, the system effectively bridges Edge ML and beginner-friendly plant care. 
+Plant Acclimatisation model is a two-tier system that integrates tiny ML and Edge ML to aid beginner gardeners in their green life journey. It informs the user of the current environmental condition of their plants by monitoring key environmental factors such as light intensity, relative humidity, and temperature every 15 mins. The data are captured using an ESP 32 microcontroller and sensors such as LDR and DHT11. The tier 1 model utilises a decision tree, and the tier 2 model uses a random forest. After training and validating the dataset, tier 1 has an F1 macro average of 0.90 and an overall accuracy of 92\%. Whereas the Tier 2 has a F1 macro average of 0.96 and an overall accuracy of 95.38\%. Overall, the two-tier Plant Acclimatisation system demonstrates high classification reliability across 260 test samples. By translating real-time ESP32 sensor readings into actionable dashboard insights every 15 minutes, the system effectively bridges Edge ML and beginner-friendly plant care. 
 
 \end{abstract}
 
@@ -98,4 +103,5 @@ Plant Acclimatisation model is a two-tier system that integrates tiny ML and Edg
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
+\input{sections/07_appendix}
 \end{document}

@@ -3,6 +3,9 @@ import joblib
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
 
 
 # note: running this would take like 10-15 seconds depending on your pc...
@@ -82,8 +85,29 @@ with open("src/tier1/models/decision_tree_model.h", "w") as fh:
     fh.write("inline int predictStress(const float *x) {\n" + gen() + "}\n")
 print("Wrote model.h | classes:", classes)
 
+n_leaves = best.get_n_leaves()
+depth = best.get_depth()
+
+plt.figure(figsize=(max(20, n_leaves * 1.5), max(8, depth * 3)))
+plot_tree(
+    best,
+    feature_names=features,
+    class_names=[str(c) for c in best.classes_],
+    filled=True,
+    rounded=True,
+    impurity=False,
+    label="root",
+    fontsize=10,
+    precision=2,
+)
+plt.title("Plant Health Decision Tree")
+plt.savefig("decision_tree.png", dpi=150, bbox_inches="tight")
+plt.savefig("decision_tree.svg", bbox_inches="tight")
+plt.show() 
+plt.close()
 
 n_leaves = best.get_n_leaves()
 n_internal = n_leaves - 1
 print("Internal nodes:", n_internal, "| Leaves:", n_leaves, "| Depth:", best.get_depth())
 print("Rough Flash for model code:", n_internal * 16, "to", n_internal * 24, "bytes")
+

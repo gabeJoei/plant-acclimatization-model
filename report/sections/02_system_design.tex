@@ -1,9 +1,12 @@
 \section{System Architecture and Design}
 
 Figure~\ref{fig:architecture} illustrates the end-to-end architecture of the proposed two-tier plant acclimatization monitoring system.
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/architecture.pdf}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/architecture.pdf}
     \caption{End-to-end two-tier system architecture}
+    \Description{Block diagram of the two-tier system: a Tier 1 ESP32 decision tree sends data over Wi-Fi HTTP POST to a Tier 2 FastAPI Random Forest server, which feeds a CLI dashboard and JSONL storage.}
     \label{fig:architecture}
 \end{figure}
 

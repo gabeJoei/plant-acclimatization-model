@@ -6,7 +6,7 @@ We evaluate the two-tier system across model performance metrics, edge resource 
 Classification performance is measured via accuracy, precision, recall, and F1-score, and Tier~1-to-Tier~2 prediction check against the 34-feature Random Forest reference baseline (\texttt{hubert.joblib}). Runtime efficiency is checked using \texttt{micros()} averaged over $100$ iterations and \texttt{millis()} measuring batched HTTP \texttt{POST /sync} round-trip latency to the FastAPI host server.
 
 \subsection{Model Performance Metrics}
-The tier 1 decision tree model and the Tier 2 Random Forest Classifier was evaluated using the reserved 20% test dataset, consisting of 260 samples. Its performance
+The tier 1 decision tree model and the Tier 2 Random Forest Classifier was evaluated using the reserved 20\% test dataset, consisting of 260 samples. Its performance
 was assessed using accuracy, precision, recall, and F1-score to measure its classification capability across the four plant stress categories: Dormant, High Shock, Mild Stress, and Optimal Acclimatization.
 
 In the Tier 1 model, GridSearchCV achieved an F1 score of 0.90. However, Optimal Acclimatization had the lowest F1 score of 0.79, with its precision and recall at 0.73 and 0.85, respectively. This indicates that the model can identify most instances of optimal acclimatization, some predictions may potentially still be incorrect. Additionally, Dormant and Optimal Acclimatization only have 10 and 26 support counts, respectively, which may affect the model's performance due to the limited number of samples available for these classes. Despite these limitations, the model still achieved a relatively high overall F1 score of 0.90.
